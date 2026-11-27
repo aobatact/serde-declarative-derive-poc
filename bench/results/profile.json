@@ -1,0 +1,74 @@
+{
+ "passes": {
+  "s_proc": {
+   "total": 0.245,
+   "expand_crate": 0.027,
+   "resolve_crate": 0.006,
+   "type_check_crate": 0.075,
+   "MIR_borrow_checking": 0.088
+  },
+  "s_decl": {
+   "total": 0.262,
+   "expand_crate": 0.015,
+   "resolve_crate": 0.006,
+   "type_check_crate": 0.079,
+   "MIR_borrow_checking": 0.102
+  },
+  "m_proc": {
+   "total": 2.361,
+   "expand_crate": 0.229,
+   "resolve_crate": 0.045,
+   "type_check_crate": 0.699,
+   "MIR_borrow_checking": 0.989
+  },
+  "m_decl": {
+   "total": 2.728,
+   "expand_crate": 0.143,
+   "resolve_crate": 0.059,
+   "type_check_crate": 0.832,
+   "MIR_borrow_checking": 1.135
+  },
+  "l_proc": {
+   "total": 30.344,
+   "expand_crate": 2.481,
+   "resolve_crate": 0.515,
+   "type_check_crate": 10.339,
+   "MIR_borrow_checking": 11.324
+  },
+  "l_decl": {
+   "total": 30.208,
+   "expand_crate": 1.358,
+   "resolve_crate": 0.607,
+   "type_check_crate": 9.713,
+   "MIR_borrow_checking": 12.962
+  },
+  "l_proc_attr": {
+   "total": 27.331,
+   "expand_crate": 2.721,
+   "resolve_crate": 0.546,
+   "type_check_crate": 8.676,
+   "MIR_borrow_checking": 10.724
+  },
+  "l_decl_attr": {
+   "total": 29.208,
+   "expand_crate": 1.615,
+   "resolve_crate": 0.595,
+   "type_check_crate": 9.417,
+   "MIR_borrow_checking": 12.334
+  },
+  "wide_proc": {
+   "total": 1.992,
+   "expand_crate": 0.147,
+   "resolve_crate": 0.036,
+   "type_check_crate": 0.85,
+   "MIR_borrow_checking": 0.751
+  },
+  "wide_decl": {
+   "total": 2.064,
+   "expand_crate": 0.111,
+   "resolve_crate": 0.041,
+   "type_check_crate": 0.714,
+   "MIR_borrow_checking": 0.931
+  }
+ }
+}
