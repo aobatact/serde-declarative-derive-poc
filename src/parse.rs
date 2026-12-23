@@ -176,6 +176,7 @@ macro_rules! __named_body {
     };
     // derive 経由: 再帰なしで正規形を作る
     ($w:tt [] $c:tt $( $(#[$($fa:tt)*])* $fv:vis $f:ident : $t:ty ),* $(,)?) => {
+        $($( $crate::__no_serde! { $($fa)* } )*)*
         $crate::__emit! {
             $w (named $c
             [$(($f (stringify!($f)) $t [] [x]))*]
@@ -205,6 +206,7 @@ macro_rules! __enum_body {
     ($w:tt [] $c:tt
         $( $(#[$($va:tt)*])* $v:ident
            $( ( $($tu:tt)* ) )? $( { $($st:tt)* } )? $(= $d:expr)? ),* $(,)?) => {
+        $($( $crate::__no_serde! { $($va)* } )*)*
         $crate::__emit! {
             $w (enum $c
             [$(($v (stringify!($v)) [ $( ( $($tu)* ) )? $( { $($st)* } )? ]))*])

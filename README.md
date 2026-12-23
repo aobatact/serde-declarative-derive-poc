@@ -45,11 +45,38 @@ pub struct User {
 }
 ```
 
+`#[derive]` のまま書きたいときは、derive の後ろに `#[serde_strip]` を置きます。
+
+```rust
+#![feature(macro_derive, macro_metavar_expr, macro_attr)]
+
+use serde_declarative_derive_poc::{Deserialize, Serialize, serde_strip};
+
+#[derive(Debug, Default, Serialize, Deserialize)]
+#[serde_strip]
+pub struct User {
+    #[serde(rename = "user_id")]
+    pub id: u32,
+    #[serde(default)]
+    pub tags: Vec<String>,
+}
+```
+
+derive は、自分より後ろにある attribute macro より先に展開されます。
+そのため derive は `#[serde(...)]` 付きの項目を読めて、そのあと `#[serde_strip]` が元の項目から `#[serde(...)]` を取り除きます。
+この展開順は nightly（1.101.0、2026-10-19）で確かめた動作で、仕様で保証されているかは確認していません。
+
+次の書き方はコンパイルエラーにしています。
+
+- `#[serde_strip]` を `#[derive(Serialize, Deserialize)]` より前に置いた（そのままだと属性が黙って無視されるため）
+- `#[serde(...)]` があるのに `#[serde_strip]` がない
+- `use ... as` で `serde_strip` の名前を変えた（derive が見分けられないため）
+
 ## 対応範囲
 
 - struct（名前付き、tuple、newtype、unit）と enum（externally tagged のみ）
 - ジェネリクス（ライフタイム、境界、const generics、デフォルト値、`where`）
-- `#[serde_item]` での属性
+- `#[serde_item]` と `#[serde_strip]` での属性
   - フィールド: `rename`、`skip`、`default`
   - バリアント: `rename`
 
@@ -60,7 +87,7 @@ pub struct User {
 
 - nightly が必要で、利用側にも `#![feature(...)]` が要ります
 - 未対応の属性: `flatten`、`tag`、`rename_all`、`borrow`、`with`、`skip_serializing_if` など
-- `#[serde_item]` は tt-muncher なので `recursion_limit` に当たります。既定の上限で扱える数は次のとおりです
+- `#[serde_item]` と `#[serde_strip]` の属性解析は tt-muncher なので `recursion_limit` に当たります。`#[serde_item]` で測った、既定の上限で扱える数は次のとおりです（`#[serde_strip]` は同じ解析器を使いますが、上限は測っていません）
   - フィールドに属性なし: 444
   - 半分のフィールドに属性: 74
   - 全フィールドに属性: 55

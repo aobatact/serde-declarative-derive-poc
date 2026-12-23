@@ -291,6 +291,35 @@ mod attr_decl {
     }
 }
 
+mod attr_strip {
+    use serde_declarative_derive_poc::{Deserialize, Serialize, serde_strip};
+
+    #[derive(Debug, PartialEq, Serialize, Deserialize)]
+    #[serde_strip]
+    pub struct S<T> {
+        #[serde(rename = "renamed")]
+        pub a: u32,
+        /// doc は残る
+        #[serde(default)]
+        pub b: Vec<T>,
+        #[serde(skip)]
+        pub c: u8,
+        #[serde(rename = "dd", default)]
+        pub d: String,
+    }
+
+    // パス付きで書いても見分けられること
+    #[derive(Debug, PartialEq, Serialize, Deserialize)]
+    #[serde_declarative_derive_poc::serde_strip]
+    pub enum E {
+        #[serde(rename = "first")]
+        A,
+        #[serde(rename = "second")]
+        B(u32),
+        C { x: u8 },
+    }
+}
+
 #[test]
 fn attributes() {
     for i in [
@@ -303,8 +332,10 @@ fn attributes() {
         "[]",
     ] {
         same::<attr_proc::S<u8>, attr_decl::S<u8>>(i);
+        same::<attr_proc::S<u8>, attr_strip::S<u8>>(i);
     }
     for i in [r#""first""#, r#"{"second":1}"#, r#""A""#, r#"{"C":{"x":1}}"#] {
         same::<attr_proc::E, attr_decl::E>(i);
+        same::<attr_proc::E, attr_strip::E>(i);
     }
 }
